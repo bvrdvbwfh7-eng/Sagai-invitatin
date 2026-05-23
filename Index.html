@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manish & Yogita - Engagement Invitation</title>
+    <style>
+        body { margin: 0; padding: 0; font-family: 'Arial', sans-serif; background: #fffaf0; text-align: center; color: #5d4037; }
+        .page { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        #invitation { display: none; padding: 20px; }
+        .btn { padding: 15px 30px; background: #d4af37; color: white; border: none; cursor: pointer; font-size: 20px; border-radius: 50px; text-decoration: none; display: inline-block; transition: 0.3s; }
+        .btn:hover { background: #b8860b; }
+        h1 { font-size: 3rem; margin-bottom: 10px; }
+        #timer { font-size: 28px; font-weight: bold; color: #8b4513; margin: 20px 0; }
+    </style>
+</head>
+<body>
+
+    <!-- Start Screen -->
+    <div class="page" id="start-screen">
+        <h1>Manish & Yogita</h1>
+        <p>Humari Sagai mein aapka swagat hai!</p>
+        <button class="btn" onclick="openInvite()">✉️ Click to Open</button>
+    </div>
+
+    <!-- Invitation Content -->
+    <div id="invitation" class="page">
+        <h1>Hum Sagai kar rahe hain!</h1>
+        <p>Aapki upasthiti humare liye bahut mayne rakhti hai.</p>
+        <div id="timer"></div>
+        <p><strong>Tarik:</strong> 26 July 2026</p>
+        <br>
+        <a href="https://maps.app.goo.gl/r56D8DFSnL3Q74FB7?g_st=ic" target="_blank" class="btn">📍 Venue Dekhein (Map)</a>
+    </div>
+
+    <script>
+        function openInvite() {
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('invitation').style.display = 'block';
+        }
+
+        // Countdown Timer
+        const targetDate = new Date("July 26, 2026 00:00:00").getTime();
+        const x = setInterval(function() {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById("timer").innerHTML = days + " din baki!";
+        }, 1000);
+    </script>
+</body>
+</html>
